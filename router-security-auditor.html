@@ -1,0 +1,136 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b3b35">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="AegisOS">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="shared.css">
+  <title>AegisOS | Router Security Auditor</title>
+</head>
+<body>
+  <header class="site-header"><div class="container site-header-inner"><a class="brand" href="index.html"><div class="brand-mark">AO</div><div class="brand-copy"><strong>AegisOS</strong><span>Enterprise-Grade Security for Everyone.</span></div></a><nav class="main-nav"><a class="nav-link" href="index.html#tools">Tools</a><a class="nav-link" href="index.html#stats">Stats</a><a class="nav-link" href="index.html#testimonials">Testimonials</a><a class="nav-link" href="index.html#pricing">Pricing</a><a class="nav-link" href="index.html#how-it-works">How It Works</a><a class="nav-cta" href="threat-intelligence-analyzer.html">Get Started Free</a></nav></div></header>
+  <main class="container"><section class="hero hero-grid"><div><div class="eyebrow">RTR // AegisOS Tool</div><h1 class="headline" style="max-width:12ch;">Router Security Auditor</h1><p class="subheadline">Answer a few questions about a home router setup and receive a security rating with practical improvements.</p><div class="hero-actions"><a class="button" href="#workspace">Open Workspace</a><a class="ghost-button" href="index.html#tools">Browse All Tools</a></div></div><div class="panel"><h2>What this tool does</h2><p class="panel-copy">Answer a few questions about a home router setup and receive a security rating with practical improvements.</p><div class="support-banner"><strong>Professional note</strong><div class="helper">AegisOS provides best-effort guidance and clearly separates user evidence from assumptions. When a workflow would usually require live scanning or threat feeds, the tool avoids pretending that external verification happened unless you supplied that evidence.</div></div></div></section><section class="tool-directory" data-tool-directory></section><section class="workspace-grid section" id="workspace"><form class="workspace-card" id="toolForm"><h2>Tool Workspace</h2><p class="helper">Loading workspace...</p></form><section class="workspace-card output-card"><h2>Results</h2><div class="loading hidden" id="loadingState"><div class="spinner"></div><div><strong>AegisOS is analyzing your input</strong><div class="helper">Generating a structured security assessment and recommended next steps.</div></div></div><div class="result-shell hidden" id="resultShell"><div id="severityBadge" class="severity-badge">Severity: Informational</div><p class="section-copy" id="summaryText"></p><div class="metric-grid" id="metricGrid"></div><div class="list-card"><h3>Audit Findings</h3><ul id="findingsList"></ul></div><div class="list-card"><h3>Recommended Router Changes</h3><ul id="actionsList"></ul></div><div class="list-card"><h3>Setup Interpretation</h3><ul id="detailsList"></ul></div><div class="inline-actions download-row hidden" id="downloadRow"><button class="button" type="button" id="downloadBtn">Download Document</button></div></div></section></section><footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-copy">
+      <div class="brand" style="margin-bottom: 14px;"><div class="brand-mark">AO</div><div class="brand-copy"><strong>AegisOS</strong><span>Enterprise-Grade Security for Everyone.</span></div></div>
+      <p>AI-powered security tools built for homes, founders, IT teams, and small businesses that want fast, professional-grade clarity.</p>
+      <p>Built by Steven Fernandez · <a href="https://www.linkedin.com/in/stevenjfernandez31" target="_blank" rel="noreferrer">LinkedIn</a></p>
+      <p>Copyright 2025 AegisOS</p>
+    </div>
+    <div>
+      <h3>All Tools</h3>
+      <div class="footer-links">
+        <a href="threat-intelligence-analyzer.html">Threat Intelligence Analyzer</a>
+        <a href="password-strength-checker.html">Password Strength Checker</a>
+        <a href="hash-identifier.html">Hash Identifier</a>
+        <a href="ip-reputation-lookup.html">IP Reputation Lookup</a>
+        <a href="phishing-url-scanner.html">Phishing URL Scanner</a>
+        <a href="cve-search-tool.html">CVE Search Tool</a>
+        <a href="network-port-scanner.html">Network Port Scanner</a>
+        <a href="ssl-certificate-checker.html">SSL Certificate Checker</a>
+        <a href="email-header-analyzer.html">Email Header Analyzer</a>
+        <a href="dark-web-exposure-checker.html">Dark Web Exposure Checker</a>
+        <a href="firewall-rule-analyzer.html">Firewall Rule Analyzer</a>
+        <a href="vulnerability-scanner.html">Vulnerability Scanner</a>
+        <a href="router-security-auditor.html">Router Security Auditor</a>
+        <a href="security-policy-generator.html">Security Policy Generator</a>
+        <a href="employee-security-awareness-quiz.html">Security Awareness Quiz</a>
+        <a href="incident-response-plan-builder.html">Incident Response Plan Builder</a>
+      </div>
+    </div>
+    <div>
+      <h3>Connect</h3>
+      <div class="social-row">
+        <a href="#">X / Twitter</a>
+        <a href="#">LinkedIn</a>
+        <a href="#">GitHub</a>
+        <a href="#">YouTube</a>
+      </div>
+    </div>
+  </div>
+</footer></main><script id="tool-config" type="application/json">
+{
+    "slug":  "router-security-auditor",
+    "file":  "router-security-auditor.html",
+    "title":  "Router Security Auditor",
+    "icon":  "RTR",
+    "mode":  "analysis",
+    "summary":  "Answer a few questions about a home router setup and receive a security rating with practical improvements.",
+    "prompt":  "Audit the submitted home router configuration answers and provide a security rating, key weaknesses, and easy-to-follow recommendations suitable for non-technical users.",
+    "schemaHint":  "Use structured data labels: Router Security Rating, Highest Weakness, Family Safety Impact.",
+    "findings":  "Audit Findings",
+    "actions":  "Recommended Router Changes",
+    "details":  "Setup Interpretation",
+    "fields":  [
+                   {
+                       "name":  "brand",
+                       "label":  "Router Brand / Model",
+                       "type":  "text",
+                       "placeholder":  "Netgear R7000",
+                       "required":  true
+                   },
+                   {
+                       "name":  "firmware",
+                       "label":  "Firmware Status",
+                       "type":  "select",
+                       "options":  [
+                                       "Up to date",
+                                       "Unsure",
+                                       "Outdated"
+                                   ],
+                       "required":  true
+                   },
+                   {
+                       "name":  "adminPassword",
+                       "label":  "Admin Password Quality",
+                       "type":  "select",
+                       "options":  [
+                                       "Unique and strong",
+                                       "Changed but moderate",
+                                       "Default or weak"
+                                   ],
+                       "required":  true
+                   },
+                   {
+                       "name":  "wifi",
+                       "label":  "Wi-Fi Security",
+                       "type":  "select",
+                       "options":  [
+                                       "WPA3",
+                                       "WPA2",
+                                       "WEP / Open / Unsure"
+                                   ],
+                       "required":  true
+                   },
+                   {
+                       "name":  "remote",
+                       "label":  "Remote Management",
+                       "type":  "select",
+                       "options":  [
+                                       "Disabled",
+                                       "Enabled only when needed",
+                                       "Always enabled / unsure"
+                                   ],
+                       "required":  true
+                   },
+                   {
+                       "name":  "notes",
+                       "label":  "Additional Notes",
+                       "type":  "textarea",
+                       "rows":  5,
+                       "placeholder":  "Guest network, IoT devices, mesh setup, parental controls, etc.",
+                       "required":  false
+                   }
+               ]
+}
+</script><script src="site.js"></script><script src="tool.js"></script>
+</body>
+</html>
+
+

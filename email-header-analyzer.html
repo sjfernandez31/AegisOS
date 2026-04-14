@@ -1,0 +1,85 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b3b35">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="AegisOS">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="shared.css">
+  <title>AegisOS | Email Header Analyzer</title>
+</head>
+<body>
+  <header class="site-header"><div class="container site-header-inner"><a class="brand" href="index.html"><div class="brand-mark">AO</div><div class="brand-copy"><strong>AegisOS</strong><span>Enterprise-Grade Security for Everyone.</span></div></a><nav class="main-nav"><a class="nav-link" href="index.html#tools">Tools</a><a class="nav-link" href="index.html#stats">Stats</a><a class="nav-link" href="index.html#testimonials">Testimonials</a><a class="nav-link" href="index.html#pricing">Pricing</a><a class="nav-link" href="index.html#how-it-works">How It Works</a><a class="nav-cta" href="threat-intelligence-analyzer.html">Get Started Free</a></nav></div></header>
+  <main class="container"><section class="hero hero-grid"><div><div class="eyebrow">MAIL // AegisOS Tool</div><h1 class="headline" style="max-width:12ch;">Email Header Analyzer</h1><p class="subheadline">Paste email headers to identify spoofing, relay anomalies, authentication failures, and phishing signals.</p><div class="hero-actions"><a class="button" href="#workspace">Open Workspace</a><a class="ghost-button" href="index.html#tools">Browse All Tools</a></div></div><div class="panel"><h2>What this tool does</h2><p class="panel-copy">Paste email headers to identify spoofing, relay anomalies, authentication failures, and phishing signals.</p><div class="support-banner"><strong>Professional note</strong><div class="helper">AegisOS provides best-effort guidance and clearly separates user evidence from assumptions. When a workflow would usually require live scanning or threat feeds, the tool avoids pretending that external verification happened unless you supplied that evidence.</div></div></div></section><section class="tool-directory" data-tool-directory></section><section class="workspace-grid section" id="workspace"><form class="workspace-card" id="toolForm"><h2>Tool Workspace</h2><p class="helper">Loading workspace...</p></form><section class="workspace-card output-card"><h2>Results</h2><div class="loading hidden" id="loadingState"><div class="spinner"></div><div><strong>AegisOS is analyzing your input</strong><div class="helper">Generating a structured security assessment and recommended next steps.</div></div></div><div class="result-shell hidden" id="resultShell"><div id="severityBadge" class="severity-badge">Severity: Informational</div><p class="section-copy" id="summaryText"></p><div class="metric-grid" id="metricGrid"></div><div class="list-card"><h3>Header Findings</h3><ul id="findingsList"></ul></div><div class="list-card"><h3>Mailbox Response Steps</h3><ul id="actionsList"></ul></div><div class="list-card"><h3>Relay Analysis</h3><ul id="detailsList"></ul></div><div class="inline-actions download-row hidden" id="downloadRow"><button class="button" type="button" id="downloadBtn">Download Document</button></div></div></section></section><footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-copy">
+      <div class="brand" style="margin-bottom: 14px;"><div class="brand-mark">AO</div><div class="brand-copy"><strong>AegisOS</strong><span>Enterprise-Grade Security for Everyone.</span></div></div>
+      <p>AI-powered security tools built for homes, founders, IT teams, and small businesses that want fast, professional-grade clarity.</p>
+      <p>Built by Steven Fernandez · <a href="https://www.linkedin.com/in/stevenjfernandez31" target="_blank" rel="noreferrer">LinkedIn</a></p>
+      <p>Copyright 2025 AegisOS</p>
+    </div>
+    <div>
+      <h3>All Tools</h3>
+      <div class="footer-links">
+        <a href="threat-intelligence-analyzer.html">Threat Intelligence Analyzer</a>
+        <a href="password-strength-checker.html">Password Strength Checker</a>
+        <a href="hash-identifier.html">Hash Identifier</a>
+        <a href="ip-reputation-lookup.html">IP Reputation Lookup</a>
+        <a href="phishing-url-scanner.html">Phishing URL Scanner</a>
+        <a href="cve-search-tool.html">CVE Search Tool</a>
+        <a href="network-port-scanner.html">Network Port Scanner</a>
+        <a href="ssl-certificate-checker.html">SSL Certificate Checker</a>
+        <a href="email-header-analyzer.html">Email Header Analyzer</a>
+        <a href="dark-web-exposure-checker.html">Dark Web Exposure Checker</a>
+        <a href="firewall-rule-analyzer.html">Firewall Rule Analyzer</a>
+        <a href="vulnerability-scanner.html">Vulnerability Scanner</a>
+        <a href="router-security-auditor.html">Router Security Auditor</a>
+        <a href="security-policy-generator.html">Security Policy Generator</a>
+        <a href="employee-security-awareness-quiz.html">Security Awareness Quiz</a>
+        <a href="incident-response-plan-builder.html">Incident Response Plan Builder</a>
+      </div>
+    </div>
+    <div>
+      <h3>Connect</h3>
+      <div class="social-row">
+        <a href="#">X / Twitter</a>
+        <a href="#">LinkedIn</a>
+        <a href="#">GitHub</a>
+        <a href="#">YouTube</a>
+      </div>
+    </div>
+  </div>
+</footer></main><script id="tool-config" type="application/json">
+{
+    "slug":  "email-header-analyzer",
+    "file":  "email-header-analyzer.html",
+    "title":  "Email Header Analyzer",
+    "icon":  "MAIL",
+    "mode":  "analysis",
+    "summary":  "Paste email headers to identify spoofing, relay anomalies, authentication failures, and phishing signals.",
+    "prompt":  "Analyze the submitted email headers for spoofing, relay chain anomalies, SPF/DKIM/DMARC failures, and phishing indicators. Explain likely intent and what the recipient organization should verify next.",
+    "schemaHint":  "Use structured data labels: Message Risk, Authentication Results, Sender Trustworthiness.",
+    "findings":  "Header Findings",
+    "actions":  "Mailbox Response Steps",
+    "details":  "Relay Analysis",
+    "fields":  [
+                   {
+                       "name":  "headers",
+                       "label":  "Email Headers",
+                       "type":  "textarea",
+                       "rows":  12,
+                       "placeholder":  "Paste raw email headers here...",
+                       "required":  true
+                   }
+               ]
+}
+</script><script src="site.js"></script><script src="tool.js"></script>
+</body>
+</html>
+
+
