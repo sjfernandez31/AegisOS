@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ï»¿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -64,24 +64,13 @@
         <h2>Explore the AegisOS tool suite</h2>
         <p class="section-copy">Every tool opens into a dedicated workflow page with secure AI analysis, consistent UX, and clean result cards.</p>
       </div>
-      <div class="tool-grid">
-        <article class="tool-card"><div class="tool-card-top"><div class="tool-icon">TI</div><div><h3>Threat Intelligence Analyzer</h3><p>Classify attacks, severity, MITRE mapping, systems, and response steps.</p></div></div><div class="tool-card-meta"><span class="badge intermediate">Intermediate</span><a class="button tool-card-launch" href="threat-intelligence-analyzer.html">Launch Tool</a></div></article>
-        <article class="tool-card"><div class="tool-card-top"><div class="tool-icon">PW</div><div><h3>Password Strength Checker</h3><p>Rate password resilience and get practical improvement guidance.</p></div></div><div class="tool-card-meta"><span class="badge beginner">Beginner</span><a class="button tool-card-launch" href="password-strength-checker.html">Launch Tool</a></div></article>
-        <article class="tool-card"><div class="tool-card-top"><div class="tool-icon">HX</div><div><h3>Hash Identifier</h3><p>Identify likely hash families and suspicious malware-style patterns.</p></div></div><div class="tool-card-meta"><span class="badge beginner">Beginner</span><a class="button tool-card-launch" href="hash-identifier.html">Launch Tool</a></div></article>
-        <article class="tool-card"><div class="tool-card-top"><div class="tool-icon">IP</div><div><h3>IP Reputation Lookup</h3><p>Review IP risk indicators, context, and likely reputation concerns.</p></div></div><div class="tool-card-meta"><span class="badge intermediate">Intermediate</span><a class="button tool-card-launch" href="ip-reputation-lookup.html">Launch Tool</a></div></article>
-        <article class="tool-card"><div class="tool-card-top"><div class="tool-icon">URL</div><div><h3>Phishing URL Scanner</h3><p>Assess deceptive links, redirects, and phishing-style domain signals.</p></div></div><div class="tool-card-meta"><span class="badge beginner">Beginner</span><a class="button tool-card-launch" href="phishing-url-scanner.html">Launch Tool</a></div></article>
-        <article class="tool-card"><div class="tool-card-top"><div class="tool-icon">CVE</div><div><h3>CVE Search Tool</h3><p>Search vulnerabilities by keyword, product, or CVE identifier.</p></div></div><div class="tool-card-meta"><span class="badge intermediate">Intermediate</span><a class="button tool-card-launch" href="cve-search-tool.html">Launch Tool</a></div></article>
-        <article class="tool-card"><div class="tool-card-top"><div class="tool-icon">NET</div><div><h3>Network Port Scanner</h3><p>Interpret common open ports and understand likely service risks.</p></div></div><div class="tool-card-meta"><span class="badge intermediate">Intermediate</span><a class="button tool-card-launch" href="network-port-scanner.html">Launch Tool</a></div></article>
-        <article class="tool-card"><div class="tool-card-top"><div class="tool-icon">SSL</div><div><h3>SSL Certificate Checker</h3><p>Review validity, expiration risk, and likely certificate posture.</p></div></div><div class="tool-card-meta"><span class="badge beginner">Beginner</span><a class="button tool-card-launch" href="ssl-certificate-checker.html">Launch Tool</a></div></article>
-        <article class="tool-card"><div class="tool-card-top"><div class="tool-icon">MAIL</div><div><h3>Email Header Analyzer</h3><p>Detect spoofing, relay anomalies, and phishing indicators fast.</p></div></div><div class="tool-card-meta"><span class="badge intermediate">Intermediate</span><a class="button tool-card-launch" href="email-header-analyzer.html">Launch Tool</a></div></article>
-        <article class="tool-card"><div class="tool-card-top"><div class="tool-icon">DW</div><div><h3>Dark Web Exposure Checker</h3><p>Understand what email or domain exposure could really mean.</p></div></div><div class="tool-card-meta"><span class="badge beginner">Beginner</span><a class="button tool-card-launch" href="dark-web-exposure-checker.html">Launch Tool</a></div></article>
-        <article class="tool-card"><div class="tool-card-top"><div class="tool-icon">FW</div><div><h3>Firewall Rule Analyzer</h3><p>Spot risky allow rules, weak segmentation, and misconfigurations.</p></div></div><div class="tool-card-meta"><span class="badge intermediate">Intermediate</span><a class="button tool-card-launch" href="firewall-rule-analyzer.html">Launch Tool</a></div></article>
-        <article class="tool-card"><div class="tool-card-top"><div class="tool-icon">VULN</div><div><h3>Vulnerability Scanner</h3><p>Review likely web misconfigurations and exposure gaps by domain.</p></div></div><div class="tool-card-meta"><span class="badge intermediate">Intermediate</span><a class="button tool-card-launch" href="vulnerability-scanner.html">Launch Tool</a></div></article>
-        <article class="tool-card"><div class="tool-card-top"><div class="tool-icon">RTR</div><div><h3>Router Security Auditor</h3><p>Audit home router setup and get non-technical hardening guidance.</p></div></div><div class="tool-card-meta"><span class="badge beginner">Beginner</span><a class="button tool-card-launch" href="router-security-auditor.html">Launch Tool</a></div></article>
-        <article class="tool-card"><div class="tool-card-top"><div class="tool-icon">POL</div><div><h3>Security Policy Generator</h3><p>Create professional policy documents for real business use.</p></div></div><div class="tool-card-meta"><span class="badge intermediate">Intermediate</span><a class="button tool-card-launch" href="security-policy-generator.html">Launch Tool</a></div></article>
-        <article class="tool-card"><div class="tool-card-top"><div class="tool-icon">QUIZ</div><div><h3>Employee Awareness Quiz</h3><p>Test phishing, password, and day-to-day security knowledge.</p></div></div><div class="tool-card-meta"><span class="badge beginner">Beginner</span><a class="button tool-card-launch" href="employee-security-awareness-quiz.html">Launch Tool</a></div></article>
-        <article class="tool-card"><div class="tool-card-top"><div class="tool-icon">IR</div><div><h3>Incident Response Plan Builder</h3><p>Generate a custom response plan tailored to your organization.</p></div></div><div class="tool-card-meta"><span class="badge intermediate">Intermediate</span><a class="button tool-card-launch" href="incident-response-plan-builder.html">Launch Tool</a></div></article>
+      <div class="tool-tabs" id="toolTabs">
+        <button class="tool-tab active" type="button" data-tool-tab="threat-analysis">Threat Analysis</button>
+        <button class="tool-tab" type="button" data-tool-tab="network-security">Network Security</button>
+        <button class="tool-tab" type="button" data-tool-tab="business-security">Business Security</button>
+        <button class="tool-tab" type="button" data-tool-tab="personal-security">Personal Security</button>
       </div>
+      <div class="tool-grid tool-grid-animated" id="landingToolGrid"></div>
     </section>
 
     <section class="section" id="stats">
@@ -103,9 +92,9 @@
         <p class="section-copy">These are sample testimonials, but they are written to reflect the type of value AegisOS is designed to deliver.</p>
       </div>
       <div class="testimonial-grid">
-        <article class="testimonial-card"><blockquote>“I’m not a security person, but AegisOS helped me understand a suspicious email and lock down my home router in one evening. It finally made security feel approachable.”</blockquote><div class="testimonial-meta">Maya R. — Home User</div></article>
-        <article class="testimonial-card"><blockquote>“As a small business owner, I wanted something that looked professional enough to trust and simple enough for my team to actually use. AegisOS feels like both.”</blockquote><div class="testimonial-meta">Daniel K. — Small Business Owner</div></article>
-        <article class="testimonial-card"><blockquote>“The structured outputs are what sold me. The MITRE context, severity framing, and recommended actions make AegisOS genuinely useful as a lightweight triage layer.”</blockquote><div class="testimonial-meta">Priya S. — IT Professional</div></article>
+        <article class="testimonial-card"><blockquote>"Iâ€™m not a security person, but AegisOS helped me understand a suspicious email and lock down my home router in one evening. It finally made security feel approachable."</blockquote><div class="testimonial-meta">Maya R. â€” Home User</div></article>
+        <article class="testimonial-card"><blockquote>"As a small business owner, I wanted something that looked professional enough to trust and simple enough for my team to actually use. AegisOS feels like both."</blockquote><div class="testimonial-meta">Daniel K. â€” Small Business Owner</div></article>
+        <article class="testimonial-card"><blockquote>"The structured outputs are what sold me. The MITRE context, severity framing, and recommended actions make AegisOS genuinely useful as a lightweight triage layer."</blockquote><div class="testimonial-meta">Priya S. â€” IT Professional</div></article>
       </div>
     </section>
 
@@ -115,9 +104,9 @@
         <p class="section-copy">Start free, upgrade when you need more AI throughput, and move into business workflows when your team is ready.</p>
       </div>
       <div class="pricing-grid">
-        <article class="price-card"><h3>Free</h3><div class="price-value">$0<span>/month</span></div><p class="section-copy">Perfect for exploring the platform and basic self-service checks.</p><ul><li>5 tool uses per day</li><li>Basic tools only</li><li>Single-user access</li></ul><a class="ghost-button" href="threat-intelligence-analyzer.html">Start Free</a></article>
-        <article class="price-card popular"><div class="price-badge">Most Popular</div><h3>Pro</h3><div class="price-value">$19<span>/month</span></div><p class="section-copy">For power users who want unlimited access and faster insight loops.</p><ul><li>Unlimited tool usage</li><li>Priority AI analysis</li><li>Advanced workflows</li></ul><a class="button" href="threat-intelligence-analyzer.html">Choose Pro</a></article>
-        <article class="price-card"><h3>Business</h3><div class="price-value">$49<span>/month</span></div><p class="section-copy">For teams that need shared security workflows and custom reporting.</p><ul><li>Team access</li><li>API access</li><li>Custom reports</li></ul><a class="ghost-button" href="threat-intelligence-analyzer.html">Choose Business</a></article>
+        <article class="price-card"><h3>Free</h3><div class="price-value">$0<span>/month</span></div><p class="section-copy">Perfect for exploring the platform and basic self-service checks.</p><ul><li>5 tool uses per day</li><li>Basic tools only</li><li>Single-user access</li></ul><a class="ghost-button" href="#tools">Start Free</a></article>
+        <article class="price-card popular"><div class="price-badge">Most Popular</div><h3>Pro</h3><div class="price-value">$19<span>/month</span></div><p class="section-copy">For power users who want unlimited access and faster insight loops.</p><ul><li>Unlimited tool usage</li><li>Priority AI analysis</li><li>Advanced workflows</li></ul><button class="button" type="button" data-coming-soon="Pro">Choose Pro</button></article>
+        <article class="price-card"><h3>Business</h3><div class="price-value">$49<span>/month</span></div><p class="section-copy">For teams that need shared security workflows and custom reporting.</p><ul><li>Team access</li><li>API access</li><li>Custom reports</li></ul><button class="ghost-button" type="button" data-coming-soon="Business">Choose Business</button></article>
       </div>
     </section>
 
@@ -166,7 +155,7 @@
         <div class="footer-copy">
           <div class="brand" style="margin-bottom: 14px;"><div class="brand-mark">AO</div><div class="brand-copy"><strong>AegisOS</strong><span>Enterprise-Grade Security for Everyone.</span></div></div>
           <p>AI-powered security tools built for homes, founders, IT teams, and small businesses that want fast, professional-grade clarity.</p>
-          <p>Built by Steven Fernandez · <a href="https://www.linkedin.com/in/stevenjfernandez31" target="_blank" rel="noreferrer">LinkedIn</a></p>
+          <p>Built by Steven Fernandez Â· <a href="https://www.linkedin.com/in/stevenjfernandez31" target="_blank" rel="noreferrer">LinkedIn</a></p>
           <p>Copyright 2025 AegisOS</p>
         </div>
         <div>
@@ -194,8 +183,8 @@
           <h3>Connect</h3>
           <div class="social-row">
             <a href="#">X / Twitter</a>
-            <a href="#">LinkedIn</a>
-            <a href="#">GitHub</a>
+            <a href="https://linkedin.com/in/stevenjfernandez31" target="_blank" rel="noreferrer">LinkedIn</a>
+            <a href="https://github.com/sjfernandez31/AegisOS" target="_blank" rel="noreferrer">GitHub</a>
             <a href="#">YouTube</a>
           </div>
         </div>
@@ -203,6 +192,22 @@
     </footer>
   </main>
 
+  <div class="modal-shell hidden" id="comingSoonModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="comingSoonTitle">
+      <button class="modal-close" type="button" data-close-modal aria-label="Close">Ã—</button>
+      <div class="eyebrow">AegisOS Pro</div>
+      <h2 id="comingSoonTitle">Coming Soon ðŸš€</h2>
+      <p class="section-copy">AegisOS Pro launches June 2026. Enter your email to be notified when we launch.</p>
+      <form id="notifyForm" class="signup-row">
+        <input id="notifyEmail" type="email" placeholder="you@company.com" aria-label="Email address for AegisOS Pro updates">
+        <button class="button" type="submit">Notify Me</button>
+      </form>
+      <div class="signup-note" id="notifyStatus">Join the launch list for Pro and Business updates.</div>
+    </div>
+  </div>
+
   <script src="site.js"></script>
 </body>
 </html>
+

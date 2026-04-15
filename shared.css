@@ -44,6 +44,7 @@ body.is-ready .page-loader { opacity: 0; visibility: hidden; }
 a { color: inherit; text-decoration: none; }
 button, input, textarea, select { font: inherit; }
 .container { width: min(1240px, calc(100% - 32px)); margin: 0 auto; position: relative; z-index: 2; }
+.section, .workspace-card, .price-card, .tool-card, .testimonial-card, .how-card { content-visibility: auto; contain-intrinsic-size: 1px 560px; }
 .page-loader {
   position: fixed; inset: 0; z-index: 200; display: grid; place-items: center;
   background: radial-gradient(circle at center, rgba(103,240,255,0.12), transparent 35%), #03070b;
@@ -173,6 +174,20 @@ main.container { padding-top: 104px; }
 .badge.beginner { color: var(--green); }
 .badge.intermediate { color: var(--cyan); }
 .tool-card-launch { width: 100%; justify-content: center; position: relative; z-index: 1; }
+.tool-tabs { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 22px; }
+.tool-tab {
+  position: relative; padding: 12px 16px; border: 0; background: transparent; color: var(--muted); cursor: pointer; font-family: var(--mono);
+  transition: color 0.18s ease, transform 0.18s ease;
+}
+.tool-tab::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 2px; border-radius: 999px;
+  background: linear-gradient(90deg, transparent, var(--cyan), transparent); opacity: 0; transform: scaleX(0.6);
+  transition: opacity 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
+.tool-tab.active { color: var(--text); }
+.tool-tab.active::after { opacity: 1; transform: scaleX(1); box-shadow: 0 0 18px rgba(103,240,255,0.35); }
+.tool-grid-animated { transition: opacity 0.16s ease; }
+.tool-grid-animated.is-fading { opacity: 0; }
 .stats-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 .stats-pill, .stat-card, .trust-card, .testimonial-card, .how-card { position: relative; overflow: hidden; }
 .stats-pill { padding: 18px 20px; border-radius: 20px; border: 1px solid var(--line); background: rgba(7,17,24,0.78); }
@@ -236,12 +251,28 @@ input:focus, textarea:focus, select:focus { border-color: rgba(103,240,255,0.62)
 .signup-card { box-shadow: var(--shadow), var(--glow); }
 .signup-row { display: grid; grid-template-columns: 1fr auto; gap: 14px; margin-top: 18px; }
 .signup-note { margin-top: 12px; color: var(--muted); font-size: 0.92rem; }
+.modal-shell.hidden { display: none; }
+.modal-shell {
+  position: fixed; inset: 0; z-index: 120; display: grid; place-items: center; padding: 20px;
+}
+.modal-backdrop {
+  position: absolute; inset: 0; background: rgba(3,7,11,0.76); backdrop-filter: blur(8px);
+}
+.modal-card {
+  position: relative; z-index: 1; width: min(540px, 100%); padding: 28px; border-radius: 28px;
+  border: 1px solid rgba(103,240,255,0.18); background: linear-gradient(180deg, rgba(10,20,28,0.95), rgba(6,13,18,0.98)); box-shadow: var(--shadow), var(--glow);
+}
+.modal-close {
+  position: absolute; top: 16px; right: 16px; width: 38px; height: 38px; border-radius: 50%;
+  border: 1px solid rgba(103,240,255,0.18); background: rgba(8,19,25,0.9); color: var(--text); cursor: pointer;
+}
+body.modal-open { overflow: hidden; }
 .footer { padding: 36px 0 40px; border-top: 1px solid rgba(103,240,255,0.08); margin-top: 50px; }
 .footer-copy p { color: var(--muted); line-height: 1.8; }
 .footer-links a, .social-row a { color: var(--muted); transition: color 0.2s ease, transform 0.2s ease; }
 .footer-links a:hover, .social-row a:hover { color: var(--cyan); transform: translateX(2px); }
 .social-row { display: flex; flex-wrap: wrap; gap: 14px; }
-.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.42s ease, transform 0.42s ease; }
 .reveal.in-view { opacity: 1; transform: translateY(0); }
 @keyframes scan { 0% { transform: translateY(-100%); } 100% { transform: translateY(100%); } }
 @keyframes pulseLine { 0% { opacity: 0.35; } 50% { opacity: 1; } 100% { opacity: 0.35; } }
@@ -265,4 +296,101 @@ input:focus, textarea:focus, select:focus { border-color: rgba(103,240,255,0.62)
   .headline { font-size: clamp(2.6rem, 11vw, 4rem); }
   .button, .ghost-button, .nav-cta { width: 100%; }
   .hero-actions, .inline-actions, .signup-row { width: 100%; grid-template-columns: 1fr; }
+}
+
+.tool-page .hero .headline {
+  text-shadow: 0 0 18px rgba(103,240,255,0.28), 0 0 44px rgba(103,240,255,0.12);
+}
+.tool-page .workspace-card,
+.tool-page .panel,
+.tool-page .tool-directory {
+  background: linear-gradient(180deg, rgba(7,17,24,0.92), rgba(4,10,15,0.98));
+  box-shadow: var(--shadow), 0 0 26px rgba(103,240,255,0.08);
+}
+.tool-page textarea,
+.tool-page input,
+.tool-page select,
+.tool-page .helper,
+.tool-page .panel-copy,
+.tool-page .list-card li,
+.tool-page .metric-card p,
+.tool-page .severity-badge,
+.tool-page .terminal-helper {
+  font-family: var(--mono);
+}
+.tool-page textarea,
+.tool-page input,
+.tool-page select {
+  border-color: rgba(103,240,255,0.24);
+  box-shadow: inset 0 0 0 1px rgba(103,240,255,0.05), 0 0 24px rgba(103,240,255,0.05);
+}
+.tool-page textarea:focus,
+.tool-page input:focus,
+.tool-page select:focus {
+  box-shadow: inset 0 0 0 1px rgba(103,240,255,0.1), 0 0 0 3px rgba(103,240,255,0.12), 0 0 26px rgba(103,240,255,0.12);
+}
+.stacked-actions {
+  flex-direction: column;
+  align-items: stretch;
+}
+.analyze-button {
+  width: 100%;
+  font-family: var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.pulse-button {
+  animation: pulseButton 1.8s ease-in-out infinite;
+}
+.matrix-spinner {
+  box-shadow: 0 0 24px rgba(103,240,255,0.16);
+}
+.matrix-spinner::before {
+  background: linear-gradient(180deg, transparent 0%, rgba(103,240,255,0.52) 48%, transparent 100%);
+}
+.result-shell {
+  display: grid;
+  gap: 16px;
+}
+.rerun-button {
+  width: 100%;
+}
+.tool-page .metric-card,
+.tool-page .list-card {
+  border-color: rgba(103,240,255,0.16);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.02), 0 0 18px rgba(103,240,255,0.05);
+}
+.tool-page .metric-card h3,
+.tool-page .list-card h3 {
+  font-family: var(--mono);
+}
+.tool-status-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 30;
+  padding: 11px 20px;
+  border-top: 1px solid rgba(103,240,255,0.16);
+  background: rgba(3,7,11,0.88);
+  color: var(--green);
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  text-align: center;
+  box-shadow: 0 -10px 30px rgba(0,0,0,0.28);
+}
+.tool-page main.container {
+  padding-bottom: 66px;
+}
+body.tool-page::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.08;
+  background: repeating-linear-gradient(180deg, rgba(255,255,255,0.8) 0, rgba(255,255,255,0.8) 1px, transparent 2px, transparent 5px);
+}
+@keyframes pulseButton {
+  0%, 100% { box-shadow: 0 0 18px rgba(103,240,255,0.18); }
+  50% { box-shadow: 0 0 28px rgba(125,255,181,0.32), 0 0 40px rgba(103,240,255,0.18); }
 }

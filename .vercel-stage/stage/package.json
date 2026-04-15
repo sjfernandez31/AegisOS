@@ -1,0 +1,9 @@
+﻿{
+  "name": "aegisos",
+  "private": true,
+  "version": "1.0.0",
+  "description": "AegisOS security platform",
+  "scripts": {
+    "start": "echo AegisOS"
+  }
+}

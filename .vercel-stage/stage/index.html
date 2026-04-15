@@ -1,0 +1,213 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b3b35">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="AegisOS">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="shared.css">
+  <title>AegisOS | Enterprise-Grade Security for Everyone</title>
+</head>
+<body class="landing-page">
+  <header class="site-header">
+    <div class="container site-header-inner">
+      <a class="brand" href="index.html">
+        <div class="brand-mark">AO</div>
+        <div class="brand-copy">
+          <strong>AegisOS</strong>
+          <span>Enterprise-Grade Security for Everyone.</span>
+        </div>
+      </a>
+      <nav class="main-nav">
+        <a class="nav-link" href="#tools">Tools</a>
+        <a class="nav-link" href="#stats">Stats</a>
+        <a class="nav-link" href="#testimonials">Testimonials</a>
+        <a class="nav-link" href="#pricing">Pricing</a>
+        <a class="nav-link" href="#how-it-works">How It Works</a>
+        <a class="nav-cta" href="threat-intelligence-analyzer.html">Get Started Free</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container landing-main">
+    <section class="hero hero-grid" id="top">
+      <div>
+        <div class="eyebrow">AegisOS Security Platform</div>
+        <h1 class="headline glow-text">Enterprise-Grade Security for Everyone</h1>
+        <p class="subheadline">AI-powered security tools built for homes and small businesses.</p>
+        <div class="hero-actions">
+          <a class="button" href="#tools">Explore Tools</a>
+          <a class="ghost-button" href="threat-intelligence-analyzer.html">Get Started Free</a>
+          <button class="ghost-button hidden" id="installButton" type="button">Add to Home Screen</button>
+        </div>
+        <div class="live-counter"><strong data-threat-counter data-start="1247">1,247</strong><span>threats analyzed today</span></div>
+      </div>
+      <div class="panel panel-terminal">
+        <div class="terminal-bar"><span>AegisOS // live SOC feed</span><span>active</span></div>
+        <div class="terminal-body">
+          <div class="terminal-line"><span>SCAN ENGINE</span><span class="accent">GPT-4o security analysis</span></div>
+          <div class="terminal-line"><span>FRAMEWORKS</span><span>MITRE ATT&amp;CK, policy, exposure review</span></div>
+          <div class="terminal-line"><span>USER TYPES</span><span>Homes, founders, SMB teams, IT pros</span></div>
+          <div class="terminal-line"><span>DELIVERY</span><span class="positive">Real-time analysis, installable web app</span></div>
+          <div class="terminal-line"><span>TRUST</span><span>No browser-exposed OpenAI secret</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="tools">
+      <div class="section-heading">
+        <h2>Explore the AegisOS tool suite</h2>
+        <p class="section-copy">Every tool opens into a dedicated workflow page with secure AI analysis, consistent UX, and clean result cards.</p>
+      </div>
+      <div class="tool-tabs" id="toolTabs">
+        <button class="tool-tab active" type="button" data-tool-tab="threat-analysis">Threat Analysis</button>
+        <button class="tool-tab" type="button" data-tool-tab="network-security">Network Security</button>
+        <button class="tool-tab" type="button" data-tool-tab="business-security">Business Security</button>
+        <button class="tool-tab" type="button" data-tool-tab="personal-security">Personal Security</button>
+      </div>
+      <div class="tool-grid tool-grid-animated" id="landingToolGrid"></div>
+    </section>
+
+    <section class="section" id="stats">
+      <div class="section-heading">
+        <h2>A platform built to feel operationally real</h2>
+        <p class="section-copy">Animated counters and production-style metrics give AegisOS the feel of a premium security product instead of a classroom demo.</p>
+      </div>
+      <div class="stats-strip">
+        <div class="stats-pill"><strong data-count="16">0</strong><span>Security Tools</span></div>
+        <div class="stats-pill"><strong data-count="4">0</strong><span>AI-Powered Analysis Modes</span></div>
+        <div class="stats-pill"><strong data-count="24">0</strong><span>Real-Time Result Types</span></div>
+        <div class="stats-pill"><strong data-count="12">0</strong><span>MITRE ATT&amp;CK Mapped Workflows</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="testimonials">
+      <div class="section-heading">
+        <h2>Trusted by people who needed clarity fast</h2>
+        <p class="section-copy">These are sample testimonials, but they are written to reflect the type of value AegisOS is designed to deliver.</p>
+      </div>
+      <div class="testimonial-grid">
+        <article class="testimonial-card"><blockquote>"I’m not a security person, but AegisOS helped me understand a suspicious email and lock down my home router in one evening. It finally made security feel approachable."</blockquote><div class="testimonial-meta">Maya R. — Home User</div></article>
+        <article class="testimonial-card"><blockquote>"As a small business owner, I wanted something that looked professional enough to trust and simple enough for my team to actually use. AegisOS feels like both."</blockquote><div class="testimonial-meta">Daniel K. — Small Business Owner</div></article>
+        <article class="testimonial-card"><blockquote>"The structured outputs are what sold me. The MITRE context, severity framing, and recommended actions make AegisOS genuinely useful as a lightweight triage layer."</blockquote><div class="testimonial-meta">Priya S. — IT Professional</div></article>
+      </div>
+    </section>
+
+    <section class="section" id="pricing">
+      <div class="section-heading">
+        <h2>Pricing that scales with your security needs</h2>
+        <p class="section-copy">Start free, upgrade when you need more AI throughput, and move into business workflows when your team is ready.</p>
+      </div>
+      <div class="pricing-grid">
+        <article class="price-card"><h3>Free</h3><div class="price-value">$0<span>/month</span></div><p class="section-copy">Perfect for exploring the platform and basic self-service checks.</p><ul><li>5 tool uses per day</li><li>Basic tools only</li><li>Single-user access</li></ul><a class="ghost-button" href="#tools">Start Free</a></article>
+        <article class="price-card popular"><div class="price-badge">Most Popular</div><h3>Pro</h3><div class="price-value">$19<span>/month</span></div><p class="section-copy">For power users who want unlimited access and faster insight loops.</p><ul><li>Unlimited tool usage</li><li>Priority AI analysis</li><li>Advanced workflows</li></ul><button class="button" type="button" data-coming-soon="Pro">Choose Pro</button></article>
+        <article class="price-card"><h3>Business</h3><div class="price-value">$49<span>/month</span></div><p class="section-copy">For teams that need shared security workflows and custom reporting.</p><ul><li>Team access</li><li>API access</li><li>Custom reports</li></ul><button class="ghost-button" type="button" data-coming-soon="Business">Choose Business</button></article>
+      </div>
+    </section>
+
+    <section class="section" id="how-it-works">
+      <div class="section-heading">
+        <h2>How AegisOS works</h2>
+        <p class="section-copy">Three steps. Clear inputs. Professional outputs. Everything connected through a consistent AI-first workflow.</p>
+      </div>
+      <div class="how-wrapper">
+        <div class="how-grid">
+          <article class="how-card"><div class="how-step">1</div><div class="how-icon">TL</div><h3>Choose Your Tool</h3><p class="section-copy">Select the workflow that fits the security question you are trying to answer.</p></article>
+          <article class="how-card"><div class="how-step">2</div><div class="how-icon">IN</div><h3>Enter Your Data</h3><p class="section-copy">Paste logs, domains, hashes, configurations, or short business context into the guided form.</p></article>
+          <article class="how-card"><div class="how-step">3</div><div class="how-icon">AI</div><h3>Get AI Analysis</h3><p class="section-copy">Receive polished result cards, practical recommendations, and structured takeaways in seconds.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-heading">
+        <h2>Trust indicators</h2>
+        <p class="section-copy">AegisOS is designed to communicate credibility clearly and quickly.</p>
+      </div>
+      <div class="trust-bar">
+        <span class="trust-chip">Powered by OpenAI GPT-4o</span>
+        <span class="trust-chip">MITRE ATT&amp;CK Framework</span>
+        <span class="trust-chip">GDPR Compliant</span>
+        <span class="trust-chip">256-bit Encryption</span>
+        <span class="trust-chip">No Data Stored</span>
+      </div>
+    </section>
+
+    <section class="section" id="signup">
+      <div class="signup-card">
+        <h2>Stay Updated</h2>
+        <p class="section-copy">Join the AegisOS early access list for launch updates, roadmap drops, and new security workflow releases.</p>
+        <form id="signupForm" class="signup-row">
+          <input id="signupEmail" type="email" placeholder="you@company.com" aria-label="Email address for AegisOS updates">
+          <button class="button" type="submit">Get Early Access</button>
+        </form>
+        <div class="signup-note" id="signupStatus">We are collecting interest for future AegisOS releases.</div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-grid">
+        <div class="footer-copy">
+          <div class="brand" style="margin-bottom: 14px;"><div class="brand-mark">AO</div><div class="brand-copy"><strong>AegisOS</strong><span>Enterprise-Grade Security for Everyone.</span></div></div>
+          <p>AI-powered security tools built for homes, founders, IT teams, and small businesses that want fast, professional-grade clarity.</p>
+          <p>Built by Steven Fernandez · <a href="https://www.linkedin.com/in/stevenjfernandez31" target="_blank" rel="noreferrer">LinkedIn</a></p>
+          <p>Copyright 2025 AegisOS</p>
+        </div>
+        <div>
+          <h3>All Tools</h3>
+          <div class="footer-links">
+            <a href="threat-intelligence-analyzer.html">Threat Intelligence Analyzer</a>
+            <a href="password-strength-checker.html">Password Strength Checker</a>
+            <a href="hash-identifier.html">Hash Identifier</a>
+            <a href="ip-reputation-lookup.html">IP Reputation Lookup</a>
+            <a href="phishing-url-scanner.html">Phishing URL Scanner</a>
+            <a href="cve-search-tool.html">CVE Search Tool</a>
+            <a href="network-port-scanner.html">Network Port Scanner</a>
+            <a href="ssl-certificate-checker.html">SSL Certificate Checker</a>
+            <a href="email-header-analyzer.html">Email Header Analyzer</a>
+            <a href="dark-web-exposure-checker.html">Dark Web Exposure Checker</a>
+            <a href="firewall-rule-analyzer.html">Firewall Rule Analyzer</a>
+            <a href="vulnerability-scanner.html">Vulnerability Scanner</a>
+            <a href="router-security-auditor.html">Router Security Auditor</a>
+            <a href="security-policy-generator.html">Security Policy Generator</a>
+            <a href="employee-security-awareness-quiz.html">Security Awareness Quiz</a>
+            <a href="incident-response-plan-builder.html">Incident Response Plan Builder</a>
+          </div>
+        </div>
+        <div>
+          <h3>Connect</h3>
+          <div class="social-row">
+            <a href="#">X / Twitter</a>
+            <a href="https://linkedin.com/in/stevenjfernandez31" target="_blank" rel="noreferrer">LinkedIn</a>
+            <a href="https://github.com/sjfernandez31/AegisOS" target="_blank" rel="noreferrer">GitHub</a>
+            <a href="#">YouTube</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <div class="modal-shell hidden" id="comingSoonModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="comingSoonTitle">
+      <button class="modal-close" type="button" data-close-modal aria-label="Close">×</button>
+      <div class="eyebrow">AegisOS Pro</div>
+      <h2 id="comingSoonTitle">Coming Soon 🚀</h2>
+      <p class="section-copy">AegisOS Pro launches June 2026. Enter your email to be notified when we launch.</p>
+      <form id="notifyForm" class="signup-row">
+        <input id="notifyEmail" type="email" placeholder="you@company.com" aria-label="Email address for AegisOS Pro updates">
+        <button class="button" type="submit">Notify Me</button>
+      </form>
+      <div class="signup-note" id="notifyStatus">Join the launch list for Pro and Business updates.</div>
+    </div>
+  </div>
+
+  <script src="site.js"></script>
+</body>
+</html>
+
