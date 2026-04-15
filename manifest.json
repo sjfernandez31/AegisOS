@@ -1,0 +1,26 @@
+﻿{
+    "icons":  [
+                  {
+                      "type":  "image/png",
+                      "sizes":  "192x192",
+                      "src":  "icon-192.png"
+                  },
+                  {
+                      "type":  "image/png",
+                      "sizes":  "512x512",
+                      "src":  "icon-512.png"
+                  },
+                  {
+                      "type":  "image/svg+xml",
+                      "sizes":  "any",
+                      "src":  "icon.svg"
+                  }
+              ],
+    "description":  "Enterprise-Grade Security for Everyone.",
+    "background_color":  "#04090d",
+    "theme_color":  "#0b3b35",
+    "name":  "AegisOS",
+    "start_url":  "index.html",
+    "display":  "standalone",
+    "short_name":  "AegisOS"
+}
