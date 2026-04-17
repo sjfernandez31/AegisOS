@@ -1,4 +1,4 @@
-﻿window.AEGIS_TOOLS = [
+window.AEGIS_TOOLS = [
   { slug: 'threat-intelligence-analyzer', file: 'threat-intelligence-analyzer.html', title: 'Threat Intelligence Analyzer', icon: 'TI', difficulty: 'Intermediate', category: 'threat-analysis', summary: 'Classify attacks, severity, MITRE mapping, systems, and response steps.' },
   { slug: 'ip-reputation-lookup', file: 'ip-reputation-lookup.html', title: 'IP Reputation Lookup', icon: 'IP', difficulty: 'Intermediate', category: 'threat-analysis', summary: 'Review IP risk indicators, context, and likely reputation concerns.' },
   { slug: 'hash-identifier', file: 'hash-identifier.html', title: 'Hash Identifier', icon: 'HX', difficulty: 'Beginner', category: 'threat-analysis', summary: 'Identify likely hash families and suspicious malware-style patterns.' },
@@ -314,7 +314,16 @@ function initInstallPrompt() {
 function decorateToolPage() {
   const configElement = document.getElementById('tool-config');
   if (!configElement) return;
+  const config = JSON.parse(configElement.textContent);
   document.body.classList.add('tool-page');
+  const hero = document.querySelector('.hero');
+  const heroCopy = hero?.querySelector('.hero-grid > div:first-child');
+  if (hero && heroCopy && !hero.querySelector('.tool-hero-badge')) {
+    const badge = document.createElement('div');
+    badge.className = 'tool-hero-badge';
+    badge.innerHTML = '<div class="tool-hero-icon">' + (config.icon || 'AO') + '</div><div><strong>' + config.title + '</strong><span>' + config.summary + '</span></div>';
+    heroCopy.insertBefore(badge, heroCopy.querySelector('.eyebrow')?.nextSibling || heroCopy.firstChild);
+  }
   const heroActions = document.querySelector('.hero-actions');
   if (heroActions && !heroActions.querySelector('[data-back-home]')) {
     const link = document.createElement('a');
@@ -327,7 +336,7 @@ function decorateToolPage() {
   if (!document.querySelector('.tool-status-bar')) {
     const statusBar = document.createElement('div');
     statusBar.className = 'tool-status-bar';
-    statusBar.textContent = 'AegisOS v1.0 - Secure Connection Established';
+    statusBar.textContent = 'AegisOS v1.0 \u2014 Secure Connection Established \uD83D\uDFE2';
     document.body.appendChild(statusBar);
   }
 }
@@ -348,4 +357,3 @@ document.addEventListener('DOMContentLoaded', () => {
   initBackgroundCanvas(false);
   initBackgroundCanvas(true);
 });
-

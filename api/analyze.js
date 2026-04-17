@@ -1,4 +1,4 @@
-﻿const OPENAI_URL = "https://api.openai.com/v1/chat/completions";
+const OPENAI_URL = "https://api.openai.com/v1/chat/completions";
 
 function applyCors(res) {
   res.setHeader("Access-Control-Allow-Origin", "*");
@@ -77,7 +77,7 @@ module.exports = async (req, res) => {
     return res.status(200).json({ content });
   } catch (error) {
     return res.status(500).json({
-      error: error instanceof Error ? error.message : "Unexpected server error."
+      error: "AegisOS hit a secure backend issue while contacting the analysis service. Please try again shortly."
     });
   }
 };

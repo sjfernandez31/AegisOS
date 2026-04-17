@@ -1,4 +1,4 @@
-﻿function escapeHtml(value) {
+function escapeHtml(value) {
   return String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 }
 
@@ -214,7 +214,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const configElement = document.getElementById('tool-config');
   if (!configElement) return;
   const config = JSON.parse(configElement.textContent);
-  window.renderToolDirectory(config.slug);
+  document.querySelector('[data-tool-directory]')?.remove();
   const loading = document.getElementById('loadingState');
   if (loading) {
     loading.innerHTML = `<div class="spinner matrix-spinner"></div><div><strong id="loadingTitle">${escapeHtml(config.title)}</strong><div class="helper" id="loadingCopy">${escapeHtml(TOOL_LOADING_COPY[config.slug] || 'Scanning and preparing structured guidance...')}</div></div>`;
