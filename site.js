@@ -17,12 +17,6 @@ window.AEGIS_TOOLS = [
   { slug: 'email-header-analyzer', file: 'email-header-analyzer.html', title: 'Email Header Analyzer', icon: 'MAIL', difficulty: 'Intermediate', category: 'personal-security', summary: 'Detect spoofing, relay anomalies, and phishing indicators fast.' }
 ];
 
-window.renderToolDirectory = function renderToolDirectory(currentSlug) {
-  const mount = document.querySelector('[data-tool-directory]');
-  if (!mount) return;
-  mount.innerHTML = `<h3>All AegisOS Tools</h3><div class="tool-directory-grid">${window.AEGIS_TOOLS.map((tool) => `<a class="directory-card ${tool.slug === currentSlug ? 'active' : ''}" href="${tool.file}"><strong>${tool.title}</strong></a>`).join('')}</div>`;
-};
-
 function createLoader() {
   const loader = document.createElement('div');
   loader.className = 'page-loader';
@@ -326,6 +320,7 @@ function decorateToolPage() {
   }
   const heroActions = document.querySelector('.hero-actions');
   if (heroActions && !heroActions.querySelector('[data-back-home]')) {
+    heroActions.querySelector('a[href="index.html#tools"]')?.remove();
     const link = document.createElement('a');
     link.href = 'index.html';
     link.className = 'ghost-button';

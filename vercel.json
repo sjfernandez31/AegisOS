@@ -33,6 +33,10 @@
       "destination": "/api/analyze.js"
     },
     {
+      "source": "/api/health",
+      "destination": "/api/health.js"
+    },
+    {
       "source": "/api/threat-analysis",
       "destination": "/api/threat-analysis.js"
     },

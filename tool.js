@@ -53,6 +53,86 @@ function localPasswordScore(password) {
   return { rating: score >= 6 ? 'Strong' : score >= 4 ? 'Moderate' : 'Weak', notes };
 }
 
+function setInlineStatus(kind, title, message) {
+  const banner = document.getElementById('localAssist');
+  if (!banner) return;
+  banner.className = `support-banner status-banner status-${kind}`;
+  banner.innerHTML = `<strong>${escapeHtml(title)}</strong><div class="helper">${escapeHtml(message)}</div>`;
+}
+
+function clearInlineStatus() {
+  const banner = document.getElementById('localAssist');
+  if (!banner) return;
+  banner.className = 'support-banner status-banner hidden';
+  banner.innerHTML = '';
+}
+
+function isLikelyDomain(value) {
+  return /^(?=.{3,253}$)(?!-)[a-z0-9-]+(\.[a-z0-9-]+)+$/i.test(value);
+}
+
+function isLikelyIpv4(value) {
+  return /^(25[0-5]|2[0-4]\d|1?\d?\d)(\.(25[0-5]|2[0-4]\d|1?\d?\d)){3}$/.test(value);
+}
+
+function isLikelyUrl(value) {
+  try {
+    const parsed = new URL(value.startsWith('http') ? value : `https://${value}`);
+    return Boolean(parsed.hostname);
+  } catch {
+    return false;
+  }
+}
+
+function validateConfigInput(config) {
+  const errors = [];
+  (config.fields || []).forEach((field) => {
+    const element = document.getElementById(field.name);
+    const value = element ? element.value.trim() : '';
+    if (field.required && !value) {
+      errors.push(`${field.label} is required.`);
+      return;
+    }
+    if (!value) return;
+    if (field.type === 'password' && value.length < 8) {
+      errors.push(`${field.label} should be at least 8 characters.`);
+    }
+    if (field.type === 'email' && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(value)) {
+      errors.push(`${field.label} must be a valid email address.`);
+    }
+    if (field.name.includes('domain') && !isLikelyDomain(value)) {
+      errors.push(`${field.label} should look like a valid domain.`);
+    }
+    if (field.name.includes('url') && !isLikelyUrl(value)) {
+      errors.push(`${field.label} should look like a valid URL.`);
+    }
+    if (field.name === 'ip' && !isLikelyIpv4(value)) {
+      errors.push(`${field.label} should look like a valid IPv4 address.`);
+    }
+  });
+  return errors;
+}
+
+function formatResultForExport(result, config) {
+  const metrics = Array.isArray(result.structuredData)
+    ? result.structuredData.map((item) => `${item.label}: ${item.value}`).join('\n')
+    : '';
+  return [
+    config.title,
+    '',
+    `Severity: ${result.severity || 'Informational'}`,
+    result.headline || '',
+    result.summary || '',
+    '',
+    metrics ? `Metrics\n${metrics}\n` : '',
+    `Findings\n${(result.keyFindings || []).map((item) => `- ${item}`).join('\n')}`,
+    '',
+    `Recommended Actions\n${(result.recommendedActions || []).map((item) => `- ${item}`).join('\n')}`,
+    '',
+    `Details\n${(result.supportingDetails || []).map((item) => `- ${item}`).join('\n')}`
+  ].filter(Boolean).join('\n');
+}
+
 function renderQuiz(config) {
   const form = document.getElementById('toolForm');
   form.innerHTML = `<div class="support-banner"><strong>Interactive employee training</strong><div class="helper">Answer each question and AegisOS will score the quiz instantly with coaching notes.</div></div><div id="quizMount"></div><div class="inline-actions stacked-actions"><button class="button analyze-button pulse-button" type="submit">Score Quiz</button><button class="ghost-button" type="button" id="clearBtn">Reset Quiz</button></div>`;
@@ -99,6 +179,8 @@ function renderAnalysisResult(result, config) {
   const actions = document.getElementById('actionsList');
   const details = document.getElementById('detailsList');
   let rerunButton = document.getElementById('rerunBtn');
+  let copyButton = document.getElementById('copyBtn');
+  let exportButton = document.getElementById('exportBtn');
   if (!rerunButton) {
     rerunButton = document.createElement('button');
     rerunButton.id = 'rerunBtn';
@@ -110,6 +192,22 @@ function renderAnalysisResult(result, config) {
       document.getElementById('toolForm')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
     shell.appendChild(rerunButton);
+  }
+  if (!copyButton) {
+    copyButton = document.createElement('button');
+    copyButton.id = 'copyBtn';
+    copyButton.type = 'button';
+    copyButton.className = 'ghost-button rerun-button';
+    copyButton.textContent = 'Copy Results';
+    shell.appendChild(copyButton);
+  }
+  if (!exportButton) {
+    exportButton = document.createElement('button');
+    exportButton.id = 'exportBtn';
+    exportButton.type = 'button';
+    exportButton.className = 'ghost-button rerun-button';
+    exportButton.textContent = 'Export Results';
+    shell.appendChild(exportButton);
   }
   if (config.mode === 'document') {
     const sections = Array.isArray(result.sections) ? result.sections : [];
@@ -141,10 +239,32 @@ function renderAnalysisResult(result, config) {
   findings.innerHTML = (result.keyFindings || []).map((item) => `<li>${escapeHtml(item)}</li>`).join('');
   actions.innerHTML = (result.recommendedActions || []).map((item) => `<li>${escapeHtml(item)}</li>`).join('');
   details.innerHTML = (result.supportingDetails || []).map((item) => `<li>${escapeHtml(item)}</li>`).join('');
+  copyButton.onclick = async () => {
+    const text = formatResultForExport(result, config);
+    await navigator.clipboard.writeText(text);
+    copyButton.textContent = 'Copied';
+    window.setTimeout(() => { copyButton.textContent = 'Copy Results'; }, 1500);
+  };
+  exportButton.onclick = () => {
+    const text = formatResultForExport(result, config);
+    const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `${config.slug}-results.txt`;
+    link.click();
+    URL.revokeObjectURL(url);
+  };
 }
 
 async function runAnalysis(event, config) {
   event.preventDefault();
+  clearInlineStatus();
+  const errors = validateConfigInput(config);
+  if (errors.length) {
+    setInlineStatus('warning', 'Review your input', errors[0]);
+    return;
+  }
   const loading = document.getElementById('loadingState');
   const loadingTitle = document.getElementById('loadingTitle');
   const loadingCopy = document.getElementById('loadingCopy');
@@ -166,12 +286,26 @@ async function runAnalysis(event, config) {
         toolCategory: TOOL_CATEGORY_MAP[config.slug] || 'threat-analysis'
       })
     });
-    const payload = await response.json();
+    const rawPayload = await response.text();
+    let payload = {};
+    if (rawPayload) {
+      try {
+        payload = JSON.parse(rawPayload);
+      } catch {
+        throw new Error('AegisOS received an unreadable response from the secure backend.');
+      }
+    }
     if (!response.ok) throw new Error(payload?.error || 'AegisOS could not complete this analysis right now.');
     const raw = payload?.content;
     if (!raw) throw new Error('No content returned by the model.');
     const cleaned = raw.match(/```(?:json)?\s*([\s\S]*?)```/i)?.[1] || raw;
-    renderAnalysisResult(JSON.parse(cleaned), config);
+    let parsedResult;
+    try {
+      parsedResult = JSON.parse(cleaned);
+    } catch {
+      throw new Error('AegisOS returned analysis text in an unexpected format. Please retry.');
+    }
+    renderAnalysisResult(parsedResult, config);
   } catch (error) {
     renderAnalysisResult({ headline: 'AegisOS could not complete this request', severity: 'Informational', summary: error.message || 'An unexpected error occurred.', keyFindings: ['The secure analysis service did not return a usable response.'], recommendedActions: ['Retry in a moment.', 'If the issue continues, verify the Vercel project has the OpenAI environment variable configured server-side.'], supportingDetails: ['Your browser never needs or sees the API key. Requests are routed through the secure AegisOS serverless backend.'], structuredData: [{ label: 'Status', value: 'Request failed' }] }, config);
   } finally {
@@ -190,7 +324,7 @@ function buildForm(config) {
     if (field.type === 'select') return `<div><label for="${field.name}">${field.label}</label><select id="${field.name}" name="${field.name}" ${required}>${field.options.map((option) => `<option value="${escapeHtml(option)}">${escapeHtml(option)}</option>`).join('')}</select></div>`;
     return `<div><label for="${field.name}">${field.label}</label><input id="${field.name}" name="${field.name}" type="${field.type || 'text'}" placeholder="${escapeHtml(field.placeholder || '')}" ${required}></div>`;
   }).join('');
-  form.innerHTML = `<h2>Tool Workspace</h2><p class="helper terminal-helper">Enter your data below and AegisOS will generate a structured result.</p><div class="field-grid">${fieldsHtml}</div><div id="localAssist" class="support-banner hidden"></div><div class="inline-actions stacked-actions"><button class="button analyze-button pulse-button" type="submit">Run Analysis</button><button class="ghost-button" type="button" id="clearBtn">Clear</button></div><p class="helper terminal-helper">Requests are processed through the secure AegisOS serverless backend.</p>`;
+  form.innerHTML = `<h2>Tool Workspace</h2><p class="helper terminal-helper">Enter your data below and AegisOS will generate a structured result.</p><div class="field-grid">${fieldsHtml}</div><div id="localAssist" class="support-banner status-banner hidden"></div><div class="inline-actions stacked-actions"><button class="button analyze-button pulse-button" type="submit">Run Analysis</button><button class="ghost-button" type="button" id="clearBtn">Clear</button></div><p class="helper terminal-helper">Requests are processed through the secure AegisOS serverless backend.</p>`;
   const passwordField = document.getElementById('password');
   const localAssist = document.getElementById('localAssist');
   if (passwordField && localAssist) {
@@ -203,6 +337,7 @@ function buildForm(config) {
   }
   document.getElementById('clearBtn').addEventListener('click', () => {
     form.reset();
+    clearInlineStatus();
     document.getElementById('resultShell').classList.add('hidden');
     const row = document.getElementById('downloadRow');
     if (row) row.classList.add('hidden');

@@ -1,5 +1,27 @@
 const OPENAI_URL = "https://api.openai.com/v1/chat/completions";
 
+function readJsonBody(req) {
+  if (!req || req.body == null) return {};
+  if (typeof req.body === "string") {
+    try {
+      return JSON.parse(req.body);
+    } catch {
+      return null;
+    }
+  }
+  if (Buffer.isBuffer(req.body)) {
+    try {
+      return JSON.parse(req.body.toString("utf8"));
+    } catch {
+      return null;
+    }
+  }
+  if (typeof req.body === "object") {
+    return req.body;
+  }
+  return null;
+}
+
 function applyCors(res) {
   res.setHeader("Access-Control-Allow-Origin", "*");
   res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
@@ -33,7 +55,12 @@ module.exports = async (req, res) => {
     return res.status(500).json({ error: "AegisOS is not fully configured yet. Please try again shortly." });
   }
 
-  const { systemPrompt, userContent, toolType, toolCategory } = req.body || {};
+  const body = readJsonBody(req);
+  if (body === null) {
+    return res.status(400).json({ error: "Invalid JSON request body." });
+  }
+
+  const { systemPrompt, userContent, toolType, toolCategory } = body;
   if (!systemPrompt || !userContent || !toolType) {
     return res.status(400).json({ error: "Missing required analysis details." });
   }
